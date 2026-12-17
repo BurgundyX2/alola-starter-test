@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ink: #243044;
+  --muted: #718096;
+  --accent: #5369a8;
+  --accent-dark: #3d518d;
+  --paper: #ffffff;
+  --background: #f1f4fa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px 16px;
+  color: var(--ink);
+  background: radial-gradient(circle at top left, #e3eaff, transparent 38%), var(--background);
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.page { width: min(100%, 680px); margin: 0 auto; }
+.hero {
+  padding: 38px 26px 30px;
+  text-align: center;
+  color: white;
+  border-radius: 28px;
+  background: linear-gradient(140deg, #293b66, #657db4);
+  box-shadow: 0 18px 45px rgba(43, 61, 104, .18);
+}
+.eyebrow { margin: 0 0 12px; font-size: .72rem; font-weight: 800; letter-spacing: .18em; opacity: .78; }
+h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.1rem); line-height: 1.28; letter-spacing: -.06em; }
+h1 span { color: #ffe5a6; }
+.intro { margin: 16px 0 24px; color: #e4eaff; font-size: .95rem; }
+.starter-row { display: flex; justify-content: center; gap: 12px; }
+.starter {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 15px; border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px; background: rgba(255,255,255,.12);
+  font-size: .9rem;
+}
+.starter span { font-size: 1.25rem; }
+.panel, .result-panel {
+  margin-top: 22px; padding: 30px;
+  border: 1px solid #e5e9f2; border-radius: 24px;
+  background: var(--paper); box-shadow: 0 12px 32px rgba(39, 54, 88, .07);
+}
+h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.04em; }
+.section-help { margin: 8px 0 22px; color: var(--muted); font-size: .9rem; }
+.upload-area {
+  min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 7px; border: 2px dashed #cbd4e7; border-radius: 18px;
+  background: #f8faff; cursor: pointer; transition: .2s;
+}
+.upload-area:hover { border-color: var(--accent); background: #f1f4ff; }
+.upload-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #e6ebfa; color: var(--accent); font-size: 1.7rem; }
+.upload-note { color: var(--muted); font-size: .78rem; }
+#image-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.preview-wrap { margin-top: 18px; text-align: center; }
+.preview-wrap img { display: block; max-width: 100%; max-height: 300px; margin: 0 auto 8px; border-radius: 16px; object-fit: contain; }
+.text-button { border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.analyze-button, .again-button {
+  width: 100%; margin-top: 20px; padding: 15px 18px; border: 0; border-radius: 14px;
+  color: white; background: var(--accent); font: inherit; font-weight: 700; cursor: pointer;
+  transition: .2s;
+}
+.analyze-button:hover:not(:disabled), .again-button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.analyze-button:disabled { color: #9ba5b8; background: #e5e9f1; cursor: not-allowed; }
+.status { min-height: 1.4em; margin: 13px 0 0; color: var(--muted); text-align: center; font-size: .84rem; }
+.result-panel { text-align: center; }
+.result-panel .eyebrow { color: var(--accent); }
+.result-emoji { margin: 18px auto 4px; font-size: 4rem; }
+.result-name { margin: 0; font-size: 2rem; font-weight: 800; }
+.result-description { color: var(--muted); line-height: 1.65; }
+.confidence-box { margin-top: 25px; padding: 18px; border-radius: 16px; background: #f7f8fc; text-align: left; }
+.confidence-heading { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: .9rem; }
+.prediction-row { margin: 12px 0; }
+.prediction-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: .84rem; }
+.bar-track { height: 9px; overflow: hidden; border-radius: 99px; background: #e3e7f0; }
+.bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8398d0, #5369a8); }
+footer { padding: 22px 8px 8px; color: #8791a2; text-align: center; font-size: .72rem; line-height: 1.7; }
+footer p { margin: 3px 0; }
+[hidden] { display: none !important; }
+@media (max-width: 480px) {
+  body { padding: 16px 11px; }
+  .hero { padding: 30px 14px 24px; border-radius: 22px; }
+  .starter-row { gap: 6px; }
+  .starter { gap: 5px; padding: 9px 10px; font-size: .8rem; }
+  .panel, .result-panel { padding: 22px 17px; }
+}

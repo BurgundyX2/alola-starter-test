@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="사진을 분석해 나와 닮은 알로라 지방 스타팅 포켓몬을 찾아보는 AI 테스트">
+  <title>나와 닮은 알로라 스타팅 포켓몬은?</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">AI POKÉMON TEST</p>
+      <h1>나와 닮은<br><span>알로라 스타팅 포켓몬</span>은?</h1>
+      <p class="intro">사진 한 장으로 알아보는 나와 닮은 알로라의 친구!</p>
+      <div class="starter-row" aria-label="알로라 지방 스타팅 포켓몬">
+        <div class="starter starter-fire"><span>🔥</span><b>냐오불</b></div>
+        <div class="starter starter-leaf"><span>🍃</span><b>나몰빼미</b></div>
+        <div class="starter starter-water"><span>🫧</span><b>누리공</b></div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>나와 닮은 포켓몬 찾기</h2>
+      <p class="section-help">정면에서 찍은 사진을 선택한 뒤 AI 분석을 눌러 주세요.</p>
+
+      <label class="upload-area" for="image-input">
+        <span class="upload-icon">＋</span>
+        <strong>사진 선택하기</strong>
+        <span class="upload-note">JPG, PNG, WEBP 이미지</span>
+        <input id="image-input" type="file" accept="image/*">
+      </label>
+
+      <div class="preview-wrap" id="preview-wrap" hidden>
+        <img id="preview" alt="선택한 사진 미리보기">
+        <button class="text-button" id="change-image" type="button">사진 다시 선택</button>
+      </div>
+
+      <button class="analyze-button" id="analyze-button" type="button" disabled>AI 분석하기</button>
+      <p class="status" id="status" role="status" aria-live="polite">사진을 먼저 선택해 주세요.</p>
+    </section>
+
+    <section class="result-panel" id="result-panel" hidden aria-live="polite">
+      <p class="eyebrow">YOUR ALOLA PARTNER</p>
+      <h2>당신과 가장 닮은 포켓몬은...</h2>
+      <div class="result-emoji" id="result-emoji">✨</div>
+      <p class="result-name" id="result-name"></p>
+      <p class="result-description" id="result-description"></p>
+      <div class="confidence-box">
+        <div class="confidence-heading">
+          <span>AI 분석 결과</span>
+          <strong id="top-confidence"></strong>
+        </div>
+        <div id="prediction-list" class="prediction-list"></div>
+      </div>
+      <button class="again-button" id="again-button" type="button">다시 테스트하기</button>
+    </section>
+
+    <footer>
+      <p>본 페이지는 개인 학습 및 과제 시연을 위한 비공식 팬 프로젝트입니다.</p>
+      <p>사진은 브라우저 안에서 모델 분석에 사용되며 별도 서버로 업로드하지 않습니다.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
